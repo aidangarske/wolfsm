@@ -68,10 +68,6 @@ typedef struct wc_Sm4 {
     /* GCM data. */
     Gcm gcm;
 #endif
-#if (defined(WOLFSSL_SM4_GCM) || defined(WOLFSSL_SM4_CCM)) && \
-    defined(OPENSSL_EXTRA)
-    int nonceSz;
-#endif
 #ifdef WOLF_CRYPTO_CB_SM
     int devId;
     void* devCtx;

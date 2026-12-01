@@ -1626,9 +1626,6 @@ int wc_Sm4GcmEncrypt(wc_Sm4* sm4, byte* out, const byte* in, word32 sz,
     }
 
     if (ret == 0) {
-    #ifdef OPENSSL_EXTRA
-        sm4->nonceSz = (int)nonceSz;
-    #endif
         /* Perform encryption using C implementation. */
         sm4_gcm_encrypt_c(sm4, out, in, sz, nonce, nonceSz, tag, tagSz, aad,
             aadSz);
@@ -1702,9 +1699,6 @@ int wc_Sm4GcmDecrypt(wc_Sm4* sm4, byte* out, const byte* in, word32 sz,
     }
 
     if (ret == 0) {
-    #ifdef OPENSSL_EXTRA
-        sm4->nonceSz = (int)nonceSz;
-    #endif
         /* Perform decryption using C implementation. */
         ret = sm4_gcm_decrypt_c(sm4, out, in, sz, nonce, nonceSz, tag, tagSz,
             aad, aadSz);
@@ -2104,9 +2098,6 @@ int wc_Sm4CcmEncrypt(wc_Sm4* sm4, byte* out, const byte* in, word32 sz,
     }
 
     if (ret == 0) {
-    #ifdef OPENSSL_EXTRA
-        sm4->nonceSz = (int)nonceSz;
-    #endif
         /* Perform encryption using C implementation. */
         sm4_ccm_encrypt_c(sm4, out, in, sz, nonce, nonceSz, tag, tagSz, aad,
             aadSz);
@@ -2190,9 +2181,6 @@ int wc_Sm4CcmDecrypt(wc_Sm4* sm4, byte* out, const byte* in, word32 sz,
     }
 
     if (ret == 0) {
-    #ifdef OPENSSL_EXTRA
-        sm4->nonceSz = (int)nonceSz;
-    #endif
         /* Perform decryption using C implementation. */
         ret = sm4_ccm_decrypt_c(sm4, out, in, sz, nonce, nonceSz, tag, tagSz,
             aad, aadSz);
